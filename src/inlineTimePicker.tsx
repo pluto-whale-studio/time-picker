@@ -1,8 +1,5 @@
 import { View } from "react-native";
-import {
-  type TimePickerProps,
-  timePickerPropsWithDefaults
-} from "./services/timePickerProps";
+import { type TimePickerProps, timePickerPropsWithDefaults } from "./services/timePickerProps";
 import { WheelPickerRow } from "./components/wheelPickerRow";
 import type { Duration } from "./services/duration";
 import { useMemo } from "react";
@@ -70,7 +67,7 @@ export type InlineTimePickerProps = TimePickerProps & {
    * );
    * ```
    *
-   * @param d selected duration
+   * @param fromPrevious function calculating selected duration based on previous value
    */
-  setDuration: (d: Duration) => void;
+  setDuration: ((fromPrevious: (previous: Duration) => Duration) => void);
 };

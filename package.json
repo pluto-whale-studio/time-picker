@@ -72,7 +72,7 @@
     "access": "public"
   },
   "dependencies": {
-    "@pluto-whale-studio/repeating-wheel-picker": "^1.9.0",
+    "@pluto-whale-studio/repeating-wheel-picker": "^1.9.1",
     "date-fns": "^4.1.0",
     "react-native-modal": "^14.0.0-rc.1"
   },
@@ -134,7 +134,11 @@
   "commitlint": {
     "extends": [
       "@commitlint/config-conventional"
-    ]
+    ],
+    "rules": {      
+      "body-max-line-length": [0, "always", 500],
+      "footer-max-line-length": [0, "always", 500]
+    }
   },
   "lint-staged": {
     "*.{js,jsx,ts,tsx}": "eslint --fix"

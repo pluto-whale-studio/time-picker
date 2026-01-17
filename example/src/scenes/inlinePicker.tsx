@@ -5,13 +5,14 @@ import {
   InlineTimePicker,
   type InlineTimePickerProps
 } from "@pluto-whale-studio/time-picker";
-import { useState } from "react";
+import { useMemo, useState } from "react";
 import STYLES from "../constants/STYLES";
 
 export default function InlinePicker() {
   // keep track of selected duration
-  const [duration, setDuration] = useState(durationFromSeconds(0));
-
+  const [duration, setDuration] = useState(() => durationFromSeconds(0));
+  const durationString = useMemo(() => durationToString(duration), [duration]);
+  
   const exampleProps: InlineTimePickerProps = {
     duration: duration,
     setDuration: setDuration,
@@ -27,7 +28,7 @@ export default function InlinePicker() {
     <View>
       <InlineTimePicker {...exampleProps} />
       <Text style={durationTextStyle}>
-        Selected duration: {durationToString(duration)}
+        Selected duration: {durationString}
       </Text>
     </View>
   );

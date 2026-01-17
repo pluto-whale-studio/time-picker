@@ -2,7 +2,7 @@ import type { Duration } from "../services/duration";
 import { type LayoutChangeEvent, Text, type TextStyle, View, type ViewStyle } from "react-native";
 import { RepeatingWheelPicker, type RepeatingWheelPickerProps } from "@pluto-whale-studio/repeating-wheel-picker";
 import { type TimePickerProps, timePickerPropsWithDefaults } from "../services/timePickerProps";
-import { useMemo } from "react";
+import { useCallback, useMemo } from "react";
 import { useMaxDimensions } from "../hooks/useDimensions";
 
 const HOURS_DATA = [...Array(24).keys()];
@@ -22,7 +22,7 @@ export function WheelPickerRow({
   properties
 }: {
   duration: Duration;
-  setDuration: (d: Duration) => void;
+  setDuration: ((fromPrevious: (previous: Duration) => Duration) => void);
   properties: TimePickerProps;
 }) {
   // set defaults for all unprovided optional properties
@@ -37,13 +37,14 @@ export function WheelPickerRow({
   const { width: maxWidth, onLayout: onMaxWidthLayout } = useMaxDimensions();
 
   // add leading zero to label if specified and value is only one digit long
-  const getLabel = (n: number) =>
-    properties.addLeadingZeros && n < 10 ? "0" + String(n) : String(n);
+  const getLabel = useCallback((n: number) =>
+    properties.addLeadingZeros && n < 10 ? "0" + String(n) : String(n)
+  , [properties.addLeadingZeros]);
   // for pickers get height and width
-  const onPickerLayout = (event: LayoutChangeEvent) => {
+  const onPickerLayout = useCallback((event: LayoutChangeEvent) => {
     onTopRowHeightLayout(event);
     onMaxWidthLayout(event);
-  };
+  }, [onTopRowHeightLayout, onMaxWidthLayout]);
 
   // common props passed to all pickers
   const baseProps: Partial<RepeatingWheelPickerProps<number>> = {
@@ -74,7 +75,7 @@ export function WheelPickerRow({
       {props.showHours && (
         <View style={rowStyle}>
           <Picker
-            setSelected={(n: number) => setDuration({ ...duration, hours: n })}
+            setSelected={(h: number) => setDuration((previous: Duration) => ({ ...previous, hours: h }))}
             initialIndex={duration.hours}
             data={HOURS_DATA}
             width={maxWidth}
@@ -93,9 +94,7 @@ export function WheelPickerRow({
       {props.showMinutes && (
         <View style={rowStyle}>
           <Picker
-            setSelected={(n: number) =>
-              setDuration({ ...duration, minutes: n })
-            }
+            setSelected={(m: number) => setDuration((previous: Duration) => ({ ...previous, minutes: m }))}
             initialIndex={duration.minutes}
             data={MINUTES_DATA}
             width={maxWidth}
@@ -113,7 +112,7 @@ export function WheelPickerRow({
       {/* seconds */}
       {props.showSeconds && (
         <Picker
-          setSelected={(n: number) => setDuration({ ...duration, seconds: n })}
+          setSelected={(s: number) => setDuration((previous: Duration) => ({ ...previous, seconds: s }))}
           initialIndex={duration.seconds}
           data={SECONDS_DATA}
           width={maxWidth}

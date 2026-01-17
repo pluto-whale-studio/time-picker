@@ -1,20 +1,10 @@
 import { useEffect, useMemo, useState } from "react";
-import {
-  Dimensions,
-  Text,
-  type TextStyle,
-  TouchableOpacity,
-  View,
-  type ViewStyle
-} from "react-native";
+import { Dimensions, Text, type TextStyle, TouchableOpacity, View, type ViewStyle } from "react-native";
 import Modal from "react-native-modal";
 import { MaterialIcons } from "@expo/vector-icons";
 import { cloneDuration, type Duration } from "./services/duration";
 import { WheelPickerRow } from "./components/wheelPickerRow";
-import {
-  type TimePickerProps,
-  timePickerPropsWithDefaults
-} from "./services/timePickerProps";
+import { type TimePickerProps, timePickerPropsWithDefaults } from "./services/timePickerProps";
 
 /**
  * Provides a time picker as a modal. Includes up to 3 wheel pickers for selecting hours, minutes and seconds that can
@@ -27,7 +17,7 @@ export function ModalTimePicker(properties: ModalTimePickerProps) {
   const props = useMemo(() => modalPropsWithDefaults(properties), [properties]);
 
   // clone duration to not change provided duration until confirmation
-  const [duration, setDuration] = useState(cloneDuration(props.duration));
+  const [duration, setDuration] = useState(() => cloneDuration(props.duration));
 
   // reset duration to provided duration
   useEffect(() => {
@@ -129,7 +119,7 @@ function Content({
   props
 }: {
   duration: Duration;
-  setDuration: (d: Duration) => void;
+  setDuration: ((fromPrevious: (previous: Duration) => Duration) => void);
   props: ModalTimePickerPropsWithDefaults;
 }) {
   return (
@@ -142,7 +132,7 @@ function Content({
         properties={props}
       />
       <View style={props.pickerButtonsSeparatorStyle} />
-      <Buttons duration={duration} setDuration={setDuration} props={props} />
+      <Buttons duration={duration} props={props} />
     </View>
   );
 }
@@ -171,7 +161,6 @@ function Buttons({
   props
 }: {
   duration: Duration;
-  setDuration: (d: Duration) => void;
   props: ModalTimePickerPropsWithDefaults;
 }) {
   if (!props.showCancel && !props.showConfirm) {
@@ -189,8 +178,8 @@ function Buttons({
       )}
       {props.showCancel &&
         props.showConfirm && ( // show separator if both buttons are shown
-          <View style={props.buttonSeparatorStyle} />
-        )}
+        <View style={props.buttonSeparatorStyle} />
+      )}
       {props.showConfirm && (
         <MaterialIcons
           name="check"
