@@ -1,6 +1,6 @@
 {
   "name": "@pluto-whale-studio/time-picker",
-  "version": "1.4.1",
+  "version": "2.0.0",
   "description": "A React Native time picker based on @pluto-whale-studio/repeating-wheel-picker",
   "main": "./lib/module/index.js",
   "types": "./lib/typescript/src/index.d.ts",
@@ -135,9 +135,17 @@
     "extends": [
       "@commitlint/config-conventional"
     ],
-    "rules": {      
-      "body-max-line-length": [0, "always", 500],
-      "footer-max-line-length": [0, "always", 500]
+    "rules": {
+      "body-max-line-length": [
+        0,
+        "always",
+        500
+      ],
+      "footer-max-line-length": [
+        0,
+        "always",
+        500
+      ]
     }
   },
   "lint-staged": {
